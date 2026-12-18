@@ -72,15 +72,16 @@
         <table class="w-full text-sm text-left whitespace-nowrap">
           <thead class="text-xs text-gray-500 uppercase bg-gray-50 border-b">
             <tr>
-              <th class="px-5 py-4 font-semibold">วันเวลาที่ขอ</th>
-              <th class="px-5 py-4 font-semibold">ผู้ขอ (หน่วยงาน)</th>
-              <th class="px-5 py-4 font-semibold">รายงานที่ต้องการ / ไฟล์แนบ</th>
-              <th class="px-5 py-4 font-semibold text-center">สถานะ</th>
-              <th class="px-5 py-4 font-semibold text-center bg-teal-50 text-teal-800">จัดการ</th>
+              <th class="px-4 py-4 font-semibold">วันเวลาที่ขอ</th>
+              <th class="px-4 py-4 font-semibold">ผู้ขอ (หน่วยงาน)</th>
+              <th class="px-4 py-4 font-semibold">รายงานที่ต้องการ / ไฟล์แนบ</th>
+              <th class="px-4 py-4 font-semibold text-center">สถานะ</th>
+              <th class="px-4 py-4 font-semibold text-center">เวลาส่งมอบ</th>
+              <th class="px-4 py-4 font-semibold text-center bg-teal-50 text-teal-800">จัดการ</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-gray-100">
-            <tr><td colspan="5" class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-teal-500 text-2xl"></i></td></tr>
+            <tr><td colspan="6" class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-teal-500 text-2xl"></i></td></tr>
           </tbody>
         </table>
       </div>
@@ -122,7 +123,7 @@
     document.getElementById('pinInput').addEventListener('keypress', e => { if (e.key === 'Enter') checkPin(); });
 
     function loadData() {
-      document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-teal-500 text-2xl"></i></td></tr>';
+      document.getElementById('tableBody').innerHTML = '<tr><td colspan="6" class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-teal-500 text-2xl"></i></td></tr>';
       document.getElementById('paginationControls').innerHTML = '';
 
       fetch(SCRIPT_URL + "?action=getRequestsData")
@@ -175,7 +176,7 @@
       const filteredData = getFilteredData();
 
       if(filteredData.length === 0) {
-        document.getElementById('tableBody').innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-500">ไม่พบข้อมูลคำขอในสถานะ "${currentFilter}"</td></tr>`;
+        document.getElementById('tableBody').innerHTML = `<tr><td colspan="6" class="text-center py-10 text-gray-500">ไม่พบข้อมูลคำขอในสถานะ "${currentFilter}"</td></tr>`;
         document.getElementById('paginationControls').innerHTML = '';
         return;
       }
@@ -202,29 +203,31 @@
 
         let sqlBtn = `<button onclick="openSqlModal(${item.row}); event.stopPropagation();" class="hover:bg-teal-100 border ${sqlIconClass} px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-sm transition" title="จัดการคำสั่ง SQL"><i class="fa-solid fa-code text-sm"></i></button>`;
 
-        // แสดงเวลาส่งมอบย่อใต้ป้ายสถานะเมื่อส่งไฟล์แล้ว
-        let deliverySubText = (item.status === 'ส่งไฟล์แล้ว' && item.deliveryTime)
-          ? `<div class="text-[10px] text-gray-400 mt-1">${item.deliveryTime}</div>`
-          : '';
+        // แสดงเวลาส่งมอบในคอลัมน์แยก
+        let deliveryTimeHtml = item.deliveryTime && item.deliveryTime.trim() !== ""
+          ? `<span class="text-xs font-medium text-teal-700">${item.deliveryTime}</span>`
+          : `<span class="text-xs text-gray-400">-</span>`;
 
         let rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50';
 
         html += `
           <tr class="${rowBg} hover:bg-teal-50 transition cursor-pointer group" onclick="viewDetails(${item.row})" title="คลิกเพื่อดูรายละเอียด">
-            <td class="px-5 py-4 text-gray-500 text-xs">${item.timestamp}</td>
-            <td class="px-5 py-4">
+            <td class="px-4 py-4 text-gray-500 text-xs">${item.timestamp}</td>
+            <td class="px-4 py-4">
               <p class="font-semibold text-gray-800 group-hover:text-teal-700 transition">${item.name}</p>
               <p class="text-xs text-teal-600 mt-0.5">${item.dept}</p>
             </td>
-            <td class="px-5 py-4 text-gray-700 whitespace-normal min-w-[200px]">
+            <td class="px-4 py-4 text-gray-700 whitespace-normal min-w-[180px]">
               <p class="font-medium group-hover:text-teal-700 transition">${item.reportName} ${typeBadge}</p>
               ${fileBtn}
             </td>
-            <td class="px-5 py-4 text-center cursor-default" onclick="event.stopPropagation()">
+            <td class="px-4 py-4 text-center cursor-default" onclick="event.stopPropagation()">
               <span id="status-badge-${item.row}" class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide ${badgeClass}">${item.status}</span>
-              ${deliverySubText}
             </td>
-            <td class="px-5 py-4 text-center cursor-default" onclick="event.stopPropagation()">
+            <td class="px-4 py-4 text-center">
+              ${deliveryTimeHtml}
+            </td>
+            <td class="px-4 py-4 text-center cursor-default" onclick="event.stopPropagation()">
               <div class="flex items-center justify-center space-x-1.5">
                 <select id="status-select-${item.row}" class="border border-gray-300 rounded-lg text-xs p-1.5 bg-white focus:ring-teal-500 focus:border-teal-500 font-medium text-gray-700 outline-none w-[110px]">
                   <option value="รอดำเนินการ" ${item.status === 'รอดำเนินการ' ? 'selected' : ''}>⏳ รอดำเนินการ</option>
