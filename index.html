@@ -2,298 +2,491 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>ระบบขอรายงานข้อมูล - รพ.กุดรัง</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบขอรายงานข้อมูล - โรงพยาบาลกุดรัง</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family: 'Prompt', sans-serif; background-color: #f0fdfa; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
-<body class="p-3 md:p-8 flex justify-center min-h-screen items-start">
+<body class="py-6 px-3 md:py-10 md:px-4 flex flex-col items-center justify-center">
 
-  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden border border-teal-100 mt-2">
-    
-    <div onclick="goToAdmin()" class="bg-gradient-to-r from-teal-600 to-teal-500 text-white p-6 text-center cursor-pointer hover:from-teal-700 hover:to-teal-600 transition duration-300" title="เข้าสู่ระบบหลังบ้าน">
-      <div class="inline-block p-3 bg-white/20 rounded-full mb-3 shadow-sm">
-        <i class="fa-solid fa-file-medical text-3xl"></i>
-      </div>
-      <h2 class="text-2xl font-semibold tracking-wide">ระบบขอรายงานข้อมูล</h2>
-      <p class="text-teal-50 mt-1 text-sm font-light">กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกุดรัง</p>
-    </div>
+  <div id="mainContainer" class="w-full max-w-2xl transition-all duration-300">
+    <div class="bg-white rounded-3xl shadow-xl shadow-teal-900/5 overflow-hidden border border-teal-100/80">
 
-    <div class="flex justify-center p-4 bg-gray-50 border-b border-gray-100 space-x-2">
-      <button onclick="switchTab('form')" id="btn-form" class="flex-1 py-2.5 rounded-full bg-teal-600 text-white font-medium shadow-md transition-all text-sm flex justify-center items-center">
-        <i class="fa-solid fa-pen-to-square mr-2"></i> ขอข้อมูลใหม่
-      </button>
-      <button onclick="switchTab('dash')" id="btn-dash" class="flex-1 py-2.5 rounded-full bg-white text-gray-600 border border-gray-200 font-medium hover:bg-gray-100 transition-all text-sm flex justify-center items-center">
-        <i class="fa-solid fa-chart-pie mr-2"></i> ติดตามสถานะ
-      </button>
-    </div>
-
-    <!-- ฟอร์มกรอกข้อมูล -->
-    <div id="section-form" class="block">
-      <div class="bg-amber-50 border-l-4 border-amber-400 p-4 mx-6 mt-5 rounded-r-md">
-        <div class="flex items-start">
-          <i class="fa-solid fa-circle-exclamation text-amber-500 mt-0.5 text-lg"></i>
-          <div class="ml-3">
-            <p class="text-sm text-amber-900 font-medium">ระยะเวลาดำเนินการ 1-5 วันทำการ</p>
-            <p class="text-xs text-amber-700 mt-0.5">(ขึ้นอยู่กับความยากง่ายและเงื่อนไข HOSxP)</p>
-          </div>
+      <!-- ส่วนหัวระบบ -->
+      <div class="bg-gradient-to-br from-teal-600 via-teal-600 to-emerald-500 px-6 py-8 text-center text-white relative">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm mb-3 shadow-inner border border-white/20">
+          <i class="fa-solid fa-file-medical text-2xl"></i>
         </div>
+        <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">ระบบขอรายงานข้อมูล</h1>
+        <p class="text-teal-50/90 text-sm mt-1 font-light">กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกุดรัง</p>
       </div>
 
-<form id="dataRequestForm" class="p-6 space-y-5" onsubmit="handleFormSubmit(event)">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-medium text-teal-800 mb-1">
-              <i class="fa-solid fa-user text-teal-500 mr-1"></i> ชื่อ-สกุล ผู้ขอ <span class="text-red-500">*</span>
-            </label>
-            <input type="text" name="requesterName" required class="w-full rounded-lg border-gray-300 bg-gray-50 p-2.5 focus:ring-2 focus:ring-teal-500 focus:bg-white transition text-sm">
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-teal-800 mb-1">
-              <i class="fa-solid fa-house-medical text-teal-500 mr-1"></i> แผนก / หน่วยงาน <span class="text-red-500">*</span>
-            </label>
-            <input type="text" name="department" required class="w-full rounded-lg border-gray-300 bg-gray-50 p-2.5 focus:ring-2 focus:ring-teal-500 focus:bg-white transition text-sm">
-          </div>
-        </div>
-        
-        <div>
-          <label class="block text-sm font-medium text-teal-800 mb-2">
-            <i class="fa-solid fa-list-check text-teal-500 mr-1"></i> รูปแบบข้อมูลที่ต้องการ <span class="text-red-500">*</span>
-          </label>
-          <div class="flex space-x-6 pl-1">
-            <label class="inline-flex items-center cursor-pointer">
-              <input type="radio" name="dataType" value="รายชื่อ" required class="form-radio text-teal-600 focus:ring-teal-500 w-4 h-4">
-              <span class="ml-2 text-sm text-gray-700">รายชื่อ (เช่น ไฟล์ Excel)</span>
-            </label>
-            <label class="inline-flex items-center cursor-pointer">
-              <input type="radio" name="dataType" value="จำนวน" required class="form-radio text-teal-600 focus:ring-teal-500 w-4 h-4">
-              <span class="ml-2 text-sm text-gray-700">จำนวน (ตัวเลขสถิติ)</span>
-            </label>
-          </div>
-        </div>
+      <!-- 1. หน้าแรกแบบคลีนๆ (Home View) -->
+      <div id="homeView" class="p-6 md:p-8 fade-in">
+        <p class="text-center text-gray-500 text-sm mb-6">กรุณาเลือกรายการที่ต้องการดำเนินการ</p>
 
-        <div>
-          <label class="block text-sm font-medium text-teal-800 mb-1">
-            <i class="fa-solid fa-file-lines text-teal-500 mr-1"></i> ชื่อรายงาน / ข้อมูลที่ต้องการ <span class="text-red-500">*</span>
-          </label>
-          <input type="text" name="reportName" required class="w-full rounded-lg border-gray-300 bg-gray-50 p-2.5 focus:ring-2 focus:ring-teal-500 focus:bg-white transition text-sm">
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-teal-800 mb-1">
-            <i class="fa-solid fa-bullseye text-teal-500 mr-1"></i> วัตถุประสงค์การนำไปใช้ <span class="text-red-500">*</span>
-          </label>
-          <input type="text" name="purpose" required class="w-full rounded-lg border-gray-300 bg-gray-50 p-2.5 focus:ring-2 focus:ring-teal-500 focus:bg-white transition text-sm">
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-teal-800 mb-1">
-            <i class="fa-solid fa-database text-teal-500 mr-1"></i> เงื่อนไขการดึงข้อมูล (ระบุให้ชัดเจน) <span class="text-red-500">*</span>
-          </label>
-          <textarea name="criteria" required rows="3" class="w-full rounded-lg border-gray-300 bg-gray-50 p-2.5 focus:ring-2 focus:ring-teal-500 focus:bg-white transition text-sm placeholder-gray-400" placeholder="ช่วงวันที่ต้องการข้อมูล แผนกที่ตรวจ รหัสโรค/หัตถการ หรือเงื่อนไขอื่นๆ"></textarea>
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-teal-800 mb-1">
-            <i class="fa-solid fa-paperclip text-teal-500 mr-1"></i> แนบไฟล์ Template / ตัวอย่าง (ถ้ามี)
-          </label>
-          <input type="file" id="fileUpload" class="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 transition outline-none cursor-pointer">
-          <p class="text-xs text-gray-400 mt-1 pl-1">รองรับไฟล์ Excel, Word, PDF หรือรูปภาพ (ไม่เกิน 10MB)</p>
-        </div>
-        
-        <div class="pt-2">
-          <button type="submit" id="submitBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-3.5 px-4 rounded-xl shadow-md transition duration-200 flex justify-center items-center text-lg">
-            <i class="fa-solid fa-paper-plane mr-2"></i> ส่งคำขอข้อมูล
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- ปุ่มขอข้อมูลใหม่ -->
+          <button type="button" onclick="openView('form')" class="group text-left p-6 rounded-2xl border-2 border-teal-100 bg-teal-50/40 hover:bg-teal-600 hover:border-teal-600 hover:shadow-lg hover:shadow-teal-600/20 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-600 group-hover:bg-white/20 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <i class="fa-solid fa-pen-to-square text-2xl"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-gray-800 group-hover:text-white transition-colors">ขอข้อมูลใหม่</h2>
+            <p class="text-xs text-gray-500 group-hover:text-teal-50 mt-1.5 leading-relaxed">
+              กรอกแบบฟอร์มแจ้งขอข้อมูล<br>หรือรายงานจากระบบ HOSxP
+            </p>
+          </button>
+
+          <!-- ปุ่มติดตามสถานะ -->
+          <button type="button" onclick="openView('track')" class="group text-left p-6 rounded-2xl border-2 border-slate-100 bg-slate-50/60 hover:bg-teal-600 hover:border-teal-600 hover:shadow-lg hover:shadow-teal-600/20 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-14 h-14 rounded-2xl bg-blue-100/80 text-blue-600 group-hover:bg-white/20 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <i class="fa-solid fa-chart-pie text-2xl"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-gray-800 group-hover:text-white transition-colors">ติดตามสถานะ</h2>
+            <p class="text-xs text-gray-500 group-hover:text-teal-50 mt-1.5 leading-relaxed">
+              ตรวจสอบความคืบหน้าคำขอ<br>และรายละเอียดการส่งมอบรายงาน
+            </p>
           </button>
         </div>
-      </form>
-    </div>
 
-    <!-- แดชบอร์ดติดตามสถานะ -->
-    <div id="section-dash" class="hidden p-4 md:p-6 bg-gray-50 min-h-[400px]">
-      <div class="flex justify-between items-center mb-3 px-2">
-        <h3 class="text-gray-700 font-semibold"><i class="fa-solid fa-clock-rotate-left mr-1"></i> ประวัติคำขอ</h3>
-        <button onclick="loadUserDashboard()" class="text-teal-600 bg-teal-50 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-teal-100 transition shadow-sm">
-          <i class="fa-solid fa-rotate mr-1"></i> รีเฟรช
-        </button>
-      </div>
-
-      <div class="px-2 mb-4">
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"><i class="fa-solid fa-search text-gray-400"></i></div>
-          <input type="text" id="searchInput" onkeyup="filterData()" class="bg-white border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-teal-500 block w-full pl-10 p-3 shadow-sm" placeholder="ค้นหาชื่อ, แผนก, รายงาน หรือสถานะ...">
+        <!-- แถบแจ้งระยะเวลาดำเนินการแบบเรียบง่าย -->
+        <div class="mt-6 flex items-center gap-3 bg-amber-50/80 border border-amber-200/70 rounded-2xl px-4 py-3 text-xs text-amber-800">
+          <i class="fa-solid fa-circle-info text-amber-500 text-base shrink-0"></i>
+          <div>
+            <span class="font-semibold">ระยะเวลาดำเนินการ 1–5 วันทำการ</span>
+            <span class="text-amber-700/90"> (ขึ้นอยู่กับความยากง่ายและเงื่อนไข HOSxP)</span>
+          </div>
         </div>
       </div>
-      <div id="userDashContent" class="space-y-3"><div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-3xl text-teal-400"></i><p class="text-gray-500 mt-3 text-sm">กำลังโหลดข้อมูล...</p></div></div>
+
+      <!-- 2. หน้าแบบฟอร์มขอข้อมูล (Form View - ซ่อนไว้ก่อนจนกว่าจะกด) -->
+      <div id="formView" class="hidden fade-in">
+        <!-- แถบนำทางย่อย -->
+        <div class="px-6 py-3.5 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between">
+          <button type="button" onclick="openView('home')" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-teal-700 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i> กลับหน้าหลัก
+          </button>
+          <button type="button" onclick="openView('track')" class="text-xs font-medium text-teal-600 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 rounded-full transition">
+            <i class="fa-solid fa-chart-pie mr-1"></i> ไปหน้าติดตามสถานะ
+          </button>
+        </div>
+
+        <form id="dataRequestForm" class="p-6 md:p-7 space-y-5" onsubmit="handleFormSubmit(event)">
+          <div class="flex items-start gap-3 bg-amber-50/80 border-l-4 border-amber-400 rounded-r-xl p-3.5 text-xs text-amber-800">
+            <i class="fa-solid fa-circle-exclamation text-amber-500 text-base mt-0.5"></i>
+            <div>
+              <p class="font-semibold">ระยะเวลาดำเนินการ 1–5 วันทำการ</p>
+              <p class="text-amber-700/90 mt-0.5">(ขึ้นอยู่กับความยากง่ายและเงื่อนไข HOSxP)</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-teal-800 mb-1.5">
+                <i class="fa-solid fa-user text-teal-500 mr-1"></i> ชื่อ-สกุล ผู้ขอ <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="requesterName" required placeholder="เช่น นางสาวสมใจ ใจดี" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-teal-800 mb-1.5">
+                <i class="fa-solid fa-house-medical text-teal-500 mr-1"></i> แผนก / หน่วยงาน <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="department" required placeholder="เช่น งานประกันสุขภาพ, ER" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white outline-none transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-teal-800 mb-2">
+              <i class="fa-solid fa-list-check text-teal-500 mr-1"></i> รูปแบบข้อมูลที่ต้องการ <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center p-3 rounded-xl border border-gray-200 bg-gray-50/70 hover:border-teal-400 cursor-pointer transition">
+                <input type="radio" name="dataType" value="รายชื่อ" required class="text-teal-600 focus:ring-teal-500 w-4 h-4 accent-teal-600">
+                <span class="ml-2.5 text-sm text-gray-700">รายชื่อ (เช่น ไฟล์ Excel)</span>
+              </label>
+              <label class="flex items-center p-3 rounded-xl border border-gray-200 bg-gray-50/70 hover:border-teal-400 cursor-pointer transition">
+                <input type="radio" name="dataType" value="จำนวน" required class="text-teal-600 focus:ring-teal-500 w-4 h-4 accent-teal-600">
+                <span class="ml-2.5 text-sm text-gray-700">จำนวน (ตัวเลขสถิติ)</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-teal-800 mb-1.5">
+              <i class="fa-solid fa-file-lines text-teal-500 mr-1"></i> ชื่อรายงาน / ข้อมูลที่ต้องการ <span class="text-red-500">*</span>
+            </label>
+            <input type="text" name="reportName" required placeholder="ระบุชื่อรายงานที่ต้องการขอ" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-teal-800 mb-1.5">
+              <i class="fa-solid fa-bullseye text-teal-500 mr-1"></i> วัตถุประสงค์การนำไปใช้ <span class="text-red-500">*</span>
+            </label>
+            <input type="text" name="purpose" required placeholder="เช่น สรุปผลงานประจำเดือน, ส่ง สสจ." class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-teal-800 mb-1.5">
+              <i class="fa-solid fa-database text-teal-500 mr-1"></i> เงื่อนไขการดึงข้อมูล (ระบุให้ชัดเจน) <span class="text-red-500">*</span>
+            </label>
+            <textarea name="criteria" required rows="3" placeholder="ช่วงวันที่ต้องการข้อมูล แผนกที่ตรวจ รหัสโรค/หัตถการ หรือเงื่อนไขอื่นๆ" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white outline-none transition placeholder-gray-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-teal-800 mb-1.5">
+              <i class="fa-solid fa-paperclip text-teal-500 mr-1"></i> แนบไฟล์ Template / ตัวอย่าง (ถ้ามี)
+            </label>
+            <input type="file" id="fileUpload" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 transition cursor-pointer">
+            <p class="text-[11px] text-gray-400 mt-1.5 pl-1">รองรับไฟล์ Excel, Word, PDF หรือรูปภาพ (ไม่เกิน 10MB)</p>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="submitBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-3.5 px-4 rounded-xl shadow-md shadow-teal-600/20 transition flex justify-center items-center text-base">
+              <i class="fa-solid fa-paper-plane mr-2"></i> ส่งคำขอข้อมูล
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 3. หน้าติดตามสถานะ (Track View - ซ่อนไว้ก่อนจนกว่าจะกด) -->
+      <div id="trackView" class="hidden fade-in">
+        <!-- แถบนำทางย่อย -->
+        <div class="px-6 py-3.5 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between">
+          <button type="button" onclick="openView('home')" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-teal-700 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i> กลับหน้าหลัก
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="loadTrackData()" class="text-xs font-medium text-gray-600 hover:text-teal-700 bg-white border border-gray-200 px-3 py-1.5 rounded-full transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> รีเฟรช
+            </button>
+            <button type="button" onclick="openView('form')" class="text-xs font-medium text-white bg-teal-600 hover:bg-teal-700 px-3 py-1.5 rounded-full transition">
+              <i class="fa-solid fa-plus mr-1"></i> ขอข้อมูลใหม่
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 md:p-6">
+          <!-- ช่องค้นหา -->
+          <div class="relative mb-4">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ค้นหาจากชื่อผู้ขอ, แผนก หรือชื่อรายงาน..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-teal-500 focus:bg-white outline-none transition">
+          </div>
+
+          <!-- ปุ่มกรองสถานะ -->
+          <div class="flex flex-wrap gap-2 mb-4" id="statusFilterBar">
+            <button type="button" onclick="setTrackFilter('ทั้งหมด')" data-filter="ทั้งหมด" class="track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-teal-600 text-white transition">ทั้งหมด</button>
+            <button type="button" onclick="setTrackFilter('รอดำเนินการ')" data-filter="รอดำเนินการ" class="track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 hover:bg-amber-100 transition">รอดำเนินการ</button>
+            <button type="button" onclick="setTrackFilter('กำลังดำเนินการ')" data-filter="กำลังดำเนินการ" class="track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 hover:bg-blue-100 transition">กำลังดำเนินการ</button>
+            <button type="button" onclick="setTrackFilter('ส่งไฟล์แล้ว')" data-filter="ส่งไฟล์แล้ว" class="track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 hover:bg-green-100 transition">ส่งไฟล์แล้ว</button>
+          </div>
+
+          <!-- รายการคำขอ -->
+          <div id="trackList" class="space-y-3">
+            <div class="text-center py-10 text-gray-400 text-sm">
+              <i class="fa-solid fa-spinner fa-spin text-teal-500 text-xl mb-2"></i>
+              <p>กำลังโหลดข้อมูล...</p>
+            </div>
+          </div>
+
+          <!-- แบ่งหน้า -->
+          <div id="trackPagination" class="mt-4"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer ลิงก์เข้าหน้าเจ้าหน้าที่ -->
+    <div class="text-center mt-4">
+      <a href="admin.html" class="inline-flex items-center text-xs text-gray-400 hover:text-teal-600 transition">
+        <i class="fa-solid fa-lock mr-1.5 text-[10px]"></i> สำหรับเจ้าหน้าที่กลุ่มงานสุขภาพดิจิทัล
+      </a>
     </div>
   </div>
 
   <script>
-    // -------------------------------------------------------------------------
-    // URL API จาก Google Apps Script (อย่าแก้ไขส่วนนี้)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSUbnnq8LCCf-5rWLQsvNUqZGPEKJEtNCus5HACYQM7X0urZtXwhYyGJY-FS3wIhKK/exec";
-    // -------------------------------------------------------------------------
 
-    let allRequestsData = [];
-    let filteredRequestsData = [];
-    let currentPage = 1;
-    const rowsPerPage = 5;
+    let allRequests = [];
+    let trackFilter = 'ทั้งหมด';
+    let trackPage = 1;
+    const trackPerPage = 6;
 
-    function switchTab(tab) {
-      const btnForm = document.getElementById('btn-form'), btnDash = document.getElementById('btn-dash');
-      const secForm = document.getElementById('section-form'), secDash = document.getElementById('section-dash');
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
-      if(tab === 'form') {
-        secForm.style.display = 'block'; secDash.style.display = 'none';
-        btnForm.className = "flex-1 py-2.5 rounded-full bg-teal-600 text-white font-medium shadow-md transition-all text-sm flex justify-center items-center";
-        btnDash.className = "flex-1 py-2.5 rounded-full bg-white text-gray-600 border border-gray-200 font-medium hover:bg-gray-100 transition-all text-sm flex justify-center items-center";
-      } else {
-        secForm.style.display = 'none'; secDash.style.display = 'block';
-        btnDash.className = "flex-1 py-2.5 rounded-full bg-teal-600 text-white font-medium shadow-md transition-all text-sm flex justify-center items-center";
-        btnForm.className = "flex-1 py-2.5 rounded-full bg-white text-gray-600 border border-gray-200 font-medium hover:bg-gray-100 transition-all text-sm flex justify-center items-center";
-        loadUserDashboard();
+    function openView(view) {
+      const homeView = document.getElementById('homeView');
+      const formView = document.getElementById('formView');
+      const trackView = document.getElementById('trackView');
+      const container = document.getElementById('mainContainer');
+
+      homeView.classList.add('hidden');
+      formView.classList.add('hidden');
+      trackView.classList.add('hidden');
+
+      if (view === 'home') {
+        homeView.classList.remove('hidden');
+        container.classList.remove('max-w-3xl');
+        container.classList.add('max-w-2xl');
+      } else if (view === 'form') {
+        formView.classList.remove('hidden');
+        container.classList.remove('max-w-3xl');
+        container.classList.add('max-w-2xl');
+      } else if (view === 'track') {
+        trackView.classList.remove('hidden');
+        container.classList.remove('max-w-2xl');
+        container.classList.add('max-w-3xl');
+        loadTrackData();
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function loadUserDashboard() {
-      document.getElementById('userDashContent').innerHTML = '<div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-3xl text-teal-400"></i><p class="text-gray-500 mt-3 text-sm">กำลังโหลดข้อมูล...</p></div>';
-      
-      // ดึงข้อมูลผ่าน fetch
-      fetch(SCRIPT_URL + "?action=getRequestsData")
-        .then(res => res.json())
-        .then(response => {
-          if (response.success) {
-            allRequestsData = response.data;
-            filteredRequestsData = [...allRequestsData]; 
-            document.getElementById('searchInput').value = ''; 
-            currentPage = 1; 
-            renderUserCards();
-          } else {
-            document.getElementById('userDashContent').innerHTML = '<div class="text-center py-10 bg-white rounded-xl border border-red-200"><p class="text-red-500 text-sm">เกิดข้อผิดพลาดในการโหลดข้อมูล</p></div>';
-          }
-        }).catch(err => {
-            document.getElementById('userDashContent').innerHTML = '<div class="text-center py-10 bg-white rounded-xl border border-red-200"><p class="text-red-500 text-sm">เชื่อมต่อเซิร์ฟเวอร์ไม่ได้</p></div>';
-        });
-    }
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('submitBtn');
+      const fileInput = document.getElementById('fileUpload');
+      const file = fileInput.files[0];
 
-    function filterData() {
-      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-      filteredRequestsData = allRequestsData.filter(item => {
-        return (item.name && item.name.toLowerCase().includes(searchTerm)) ||
-               (item.reportName && item.reportName.toLowerCase().includes(searchTerm)) ||
-               (item.dept && item.dept.toLowerCase().includes(searchTerm)) ||
-               (item.status && item.status.toLowerCase().includes(searchTerm));
-      });
-      currentPage = 1; renderUserCards();
-    }
-
-    function renderUserCards() {
-      let html = '';
-      if(filteredRequestsData.length === 0) {
-        let emptyMessage = allRequestsData.length === 0 ? 'ยังไม่มีประวัติการขอข้อมูล' : 'ไม่พบข้อมูลที่ค้นหา';
-        let emptyIcon = allRequestsData.length === 0 ? 'fa-inbox' : 'fa-search';
-        document.getElementById('userDashContent').innerHTML = `<div class="text-center py-10 bg-white rounded-xl border border-gray-200"><i class="fa-solid ${emptyIcon} text-4xl text-gray-300 mb-3"></i><p class="text-gray-500 text-sm">${emptyMessage}</p></div>`;
+      if (file && file.size > 10 * 1024 * 1024) {
+        Swal.fire('ไฟล์มีขนาดใหญ่เกินไป', 'กรุณาแนบไฟล์ขนาดไม่เกิน 10MB', 'warning');
         return;
       }
 
-      const totalPages = Math.ceil(filteredRequestsData.length / rowsPerPage);
-      const startIndex = (currentPage - 1) * rowsPerPage;
-      const displayData = filteredRequestsData.slice(startIndex, startIndex + rowsPerPage);
+      const payload = {
+        requesterName: form.requesterName.value.trim(),
+        department: form.department.value.trim(),
+        dataType: form.dataType.value,
+        reportName: form.reportName.value.trim(),
+        purpose: form.purpose.value.trim(),
+        criteria: form.criteria.value.trim(),
+        fileData: null,
+        mimeType: null,
+        fileName: null
+      };
 
-      displayData.forEach(item => {
-        let statusColor, statusIcon;
-        if (item.status === 'รอดำเนินการ') { statusColor = 'bg-amber-100 text-amber-700 border-amber-200'; statusIcon = 'fa-hourglass-half'; }
-        else if (item.status === 'กำลังดำเนินการ') { statusColor = 'bg-blue-100 text-blue-700 border-blue-200'; statusIcon = 'fa-gears'; }
-        else if (item.status === 'ส่งไฟล์แล้ว') { statusColor = 'bg-green-100 text-green-700 border-green-200'; statusIcon = 'fa-check-circle'; }
-        else { statusColor = 'bg-red-100 text-red-700 border-red-200'; statusIcon = 'fa-ban'; } 
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังส่งคำขอ...';
 
-        let attachIcon = item.fileUrl && item.fileUrl !== "-" ? `<a href="${item.fileUrl}" target="_blank" class="ml-2 text-teal-600 hover:text-teal-800 transition"><i class="fa-solid fa-paperclip"></i></a>` : '';
-        let typeBadge = item.dataType ? `<span class="bg-gray-100 border border-gray-200 text-gray-500 px-1.5 py-0.5 rounded text-[10px] ml-2 font-medium">${item.dataType}</span>` : '';
-        let cancelBox = (item.status === 'ยกเลิก' && item.cancelReason) ? `<div class="mt-3 bg-red-50 border border-red-200 p-2.5 rounded-lg text-xs text-red-800"><i class="fa-solid fa-circle-info mr-1"></i> <b>เหตุผลที่ยกเลิก:</b> ${item.cancelReason}</div>` : '';
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          payload.fileData = evt.target.result;
+          payload.mimeType = file.type;
+          payload.fileName = file.name;
+          sendFormData(payload, form, submitBtn);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        sendFormData(payload, form, submitBtn);
+      }
+    }
+
+    function sendFormData(payload, form, submitBtn) {
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'saveData', payload: payload })
+      })
+      .then(res => res.json())
+      .then(res => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> ส่งคำขอข้อมูล';
+
+        if (res.success) {
+          form.reset();
+          Swal.fire({
+            icon: 'success',
+            title: 'ส่งคำขอเรียบร้อยแล้ว',
+            text: 'เจ้าหน้าที่กลุ่มงานสุขภาพดิจิทัลได้รับข้อมูลของคุณแล้ว',
+            confirmButtonText: 'ติดตามสถานะ',
+            showCancelButton: true,
+            cancelButtonText: 'กลับหน้าหลัก',
+            confirmButtonColor: '#0d9488'
+          }).then(result => {
+            if (result.isConfirmed) openView('track');
+            else openView('home');
+          });
+        } else {
+          Swal.fire('เกิดข้อผิดพลาด', res.message || 'ไม่สามารถบันทึกข้อมูลได้', 'error');
+        }
+      })
+      .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> ส่งคำขอข้อมูล';
+        Swal.fire('การเชื่อมต่อขัดข้อง', 'กรุณาลองใหม่อีกครั้ง', 'error');
+      });
+    }
+
+    function loadTrackData() {
+      document.getElementById('trackList').innerHTML = `
+        <div class="text-center py-10 text-gray-400 text-sm">
+          <i class="fa-solid fa-spinner fa-spin text-teal-500 text-xl mb-2"></i>
+          <p>กำลังโหลดข้อมูล...</p>
+        </div>
+      `;
+      document.getElementById('trackPagination').innerHTML = '';
+
+      fetch(SCRIPT_URL + "?action=getRequestsData")
+        .then(res => res.json())
+        .then(res => {
+          if (!res.success) {
+            document.getElementById('trackList').innerHTML = `<div class="text-center py-8 text-red-500 text-sm">โหลดข้อมูลไม่สำเร็จ</div>`;
+            return;
+          }
+          allRequests = res.data || [];
+          trackPage = 1;
+          renderTrackList();
+        })
+        .catch(() => {
+          document.getElementById('trackList').innerHTML = `<div class="text-center py-8 text-red-500 text-sm">ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้</div>`;
+        });
+    }
+
+    function setTrackFilter(status) {
+      trackFilter = status;
+      trackPage = 1;
+
+      document.querySelectorAll('.track-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.className = 'track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-teal-600 text-white transition';
+        } else {
+          btn.className = 'track-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition';
+        }
+      });
+
+      renderTrackList();
+    }
+
+    function handleSearch() {
+      trackPage = 1;
+      renderTrackList();
+    }
+
+    function getFilteredTrackData() {
+      const keyword = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      return allRequests.filter(item => {
+        const matchStatus = trackFilter === 'ทั้งหมด' || item.status === trackFilter;
+        const matchText = !keyword ||
+          (item.name && item.name.toLowerCase().includes(keyword)) ||
+          (item.dept && item.dept.toLowerCase().includes(keyword)) ||
+          (item.reportName && item.reportName.toLowerCase().includes(keyword));
+        return matchStatus && matchText;
+      });
+    }
+
+    function renderTrackList() {
+      const filtered = getFilteredTrackData();
+      const listEl = document.getElementById('trackList');
+      const pagEl = document.getElementById('trackPagination');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-gray-400 text-sm bg-gray-50 rounded-2xl border border-dashed border-gray-200">ไม่พบรายการคำขอที่ค้นหา</div>`;
+        pagEl.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / trackPerPage);
+      if (trackPage > totalPages) trackPage = totalPages;
+      const start = (trackPage - 1) * trackPerPage;
+      const pageItems = filtered.slice(start, start + trackPerPage);
+
+      let html = '';
+      pageItems.forEach(item => {
+        const badgeClass =
+          item.status === 'รอดำเนินการ' ? 'bg-amber-100 text-amber-800' :
+          item.status === 'กำลังดำเนินการ' ? 'bg-blue-100 text-blue-800' :
+          item.status === 'ส่งไฟล์แล้ว' ? 'bg-green-100 text-green-800' :
+          'bg-red-100 text-red-800';
+
+        const typeBadge = item.dataType
+          ? `<span class="ml-1.5 px-2 py-0.5 text-[10px] rounded-md bg-gray-100 text-gray-600 border border-gray-200">${escapeHtml(item.dataType)}</span>`
+          : '';
+
+        let extraBox = '';
+        if (item.status === 'ส่งไฟล์แล้ว' && (item.deliveryTime || item.deliveryInfo)) {
+          extraBox = `
+            <div class="mt-2.5 pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-teal-700">
+              ${item.deliveryInfo ? `<span><i class="fa-solid fa-paper-plane mr-1 text-teal-500"></i>${escapeHtml(item.deliveryInfo)}</span>` : ''}
+              ${item.deliveryTime ? `<span><i class="fa-regular fa-clock mr-1 text-teal-500"></i>ส่งมอบ: ${escapeHtml(item.deliveryTime)}</span>` : ''}
+            </div>
+          `;
+        } else if (item.status === 'ยกเลิก' && item.cancelReason) {
+          extraBox = `
+            <div class="mt-2.5 pt-2.5 border-t border-red-100 text-[11px] text-red-600">
+              <i class="fa-solid fa-circle-xmark mr-1"></i> เหตุผลที่ยกเลิก: ${escapeHtml(item.cancelReason)}
+            </div>
+          `;
+        }
 
         html += `
-          <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm relative overflow-hidden transition hover:shadow-md">
-            <div class="absolute top-0 left-0 w-1 h-full ${statusColor.split(' ')[0]}"></div>
-            <div class="flex justify-between items-start mb-2 pl-2">
-              <div class="text-[11px] text-gray-400"><i class="fa-regular fa-calendar mr-1"></i> ${item.timestamp}</div>
-              <div class="px-2.5 py-1 rounded-full text-[10px] font-semibold border flex items-center ${statusColor}">
-                <i class="fa-solid ${statusIcon} mr-1"></i> ${item.status}
+          <div class="p-4 rounded-2xl border border-gray-100 bg-white hover:border-teal-200 hover:shadow-sm transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-medium text-gray-800 text-sm break-words">
+                  ${escapeHtml(item.reportName)} ${typeBadge}
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                  <span class="font-medium text-teal-700">${escapeHtml(item.name)}</span>
+                  <span class="text-gray-400">(${escapeHtml(item.dept)})</span>
+                  <span class="mx-1.5 text-gray-300">•</span>
+                  <span class="text-[11px] text-gray-400">${escapeHtml(item.timestamp)}</span>
+                </p>
               </div>
+              <span class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold ${badgeClass}">
+                ${escapeHtml(item.status)}
+              </span>
             </div>
-            <div class="pl-2">
-              <h4 class="font-semibold text-gray-800 text-sm md:text-base leading-tight mb-1">${item.reportName} ${typeBadge} ${attachIcon}</h4>
-              <div class="flex items-center justify-between mt-2">
-                <div class="text-xs text-gray-500"><i class="fa-solid fa-user-tag mr-1 text-gray-400"></i> ${item.name}</div>
-                <div class="text-[10px] text-teal-600 bg-teal-50 px-2 py-0.5 rounded">${item.dept}</div>
-              </div>
-              ${cancelBox}
-            </div>
+            ${extraBox}
           </div>
         `;
       });
 
-      html += `
-        <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-200">
-          <button onclick="prevPage()" class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 shadow-sm" ${currentPage === 1 ? 'disabled' : ''}>ก่อนหน้า</button>
-          <span class="text-sm text-gray-600 font-medium bg-white px-3 py-1.5 rounded-lg border border-gray-100 shadow-sm">หน้า ${currentPage} / ${totalPages}</span>
-          <button onclick="nextPage()" class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 shadow-sm" ${currentPage === totalPages ? 'disabled' : ''}>ถัดไป</button>
-        </div>
-      `;
-      document.getElementById('userDashContent').innerHTML = html;
-    }
+      listEl.innerHTML = html;
 
-    function prevPage() { if (currentPage > 1) { currentPage--; renderUserCards(); document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
-    function nextPage() { const total = Math.ceil(filteredRequestsData.length / rowsPerPage); if (currentPage < total) { currentPage++; renderUserCards(); document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
-
-    function goToAdmin() {
-      window.location.href = 'admin.html'; // ลิงก์ไปหน้า admin ที่อยู่ในโฟลเดอร์เดียวกันบน github
-    }
-
-    function handleFormSubmit(event) {
-      event.preventDefault(); 
-      const form = document.getElementById('dataRequestForm');
-      const submitBtn = document.getElementById('submitBtn');
-      const originalBtnHtml = submitBtn.innerHTML;
-      
-      submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังอัปโหลด...';
-      submitBtn.classList.replace('bg-teal-600', 'bg-gray-400');
-
-      const data = Object.fromEntries(new FormData(form).entries());
-      const file = document.getElementById('fileUpload').files[0];
-
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          data.fileData = e.target.result; data.fileName = file.name; data.mimeType = file.type;
-          sendDataToBackend(data, form, submitBtn, originalBtnHtml);
-        };
-        reader.readAsDataURL(file);
+      if (totalPages > 1) {
+        pagEl.innerHTML = `
+          <div class="flex justify-between items-center pt-2">
+            <button type="button" onclick="changeTrackPage(-1)" ${trackPage === 1 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-40 transition">
+              <i class="fa-solid fa-chevron-left mr-1"></i> ก่อนหน้า
+            </button>
+            <span class="text-xs text-gray-500">หน้า ${trackPage} / ${totalPages}</span>
+            <button type="button" onclick="changeTrackPage(1)" ${trackPage === totalPages ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-40 transition">
+              ถัดไป <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+          </div>
+        `;
       } else {
-        sendDataToBackend(data, form, submitBtn, originalBtnHtml);
+        pagEl.innerHTML = '';
       }
     }
 
-    function sendDataToBackend(data, form, submitBtn, originalBtnHtml) {
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'saveData', payload: data })
-      })
-      .then(res => res.json())
-      .then(res => {
-        if(res.success) {
-          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ส่งคำขอเรียบร้อย', showConfirmButton: false, timer: 3000 });
-          form.reset(); 
-          submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; submitBtn.classList.replace('bg-gray-400', 'bg-teal-600');
-          switchTab('dash'); 
-        } else {
-          Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: res.message, showConfirmButton: false, timer: 4000 });
-          submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; submitBtn.classList.replace('bg-gray-400', 'bg-teal-600');
-        }
-      }).catch(err => {
-          Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: 'เชื่อมต่อเครือข่ายล้มเหลว', showConfirmButton: false, timer: 4000 });
-          submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; submitBtn.classList.replace('bg-gray-400', 'bg-teal-600');
-      });
+    function changeTrackPage(delta) {
+      trackPage += delta;
+      renderTrackList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
