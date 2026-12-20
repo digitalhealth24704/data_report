@@ -28,13 +28,17 @@
   <div id="mainContainer" class="w-full max-w-2xl transition-all duration-300">
     <div class="bg-white rounded-3xl shadow-xl shadow-teal-900/5 overflow-hidden border border-teal-100/80">
 
-      <!-- ส่วนหัวระบบ -->
+      <!-- ส่วนหัวระบบ (คลิกไอคอน หรือชื่อกลุ่มงาน เพื่อเข้าหน้าเจ้าหน้าที่) -->
       <div class="bg-gradient-to-br from-teal-600 via-teal-600 to-emerald-500 px-6 py-8 text-center text-white relative">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm mb-3 shadow-inner border border-white/20">
+        <a href="admin.html" title="สำหรับเจ้าหน้าที่กลุ่มงานสุขภาพดิจิทัล" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-sm mb-3 shadow-inner border border-white/20 transition cursor-pointer">
           <i class="fa-solid fa-file-medical text-2xl"></i>
-        </div>
+        </a>
         <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">ระบบขอรายงานข้อมูล</h1>
-        <p class="text-teal-50/90 text-sm mt-1 font-light">กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกุดรัง</p>
+        <p class="mt-1">
+          <a href="admin.html" title="สำหรับเจ้าหน้าที่กลุ่มงานสุขภาพดิจิทัล" class="text-teal-50/90 hover:text-white text-sm font-light transition cursor-pointer">
+            กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกุดรัง
+          </a>
+        </p>
       </div>
 
       <!-- 1. หน้าแรกแบบคลีนๆ (Home View) -->
@@ -209,13 +213,6 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- Footer ลิงก์เข้าหน้าเจ้าหน้าที่ -->
-    <div class="text-center mt-4">
-      <a href="admin.html" class="inline-flex items-center text-xs text-gray-400 hover:text-teal-600 transition">
-        <i class="fa-solid fa-lock mr-1.5 text-[10px]"></i> สำหรับเจ้าหน้าที่กลุ่มงานสุขภาพดิจิทัล
-      </a>
     </div>
   </div>
 
